@@ -148,55 +148,31 @@ include "koneksi.php";
   <section id="gallery" class="text-center p-5 bg-danger-subtle">
     <div class="container">
       <h1 class="fw-bold display-4 pb-3">Gallery</h1>
-      <div>
-        <div id="carouselExample" class="carousel slide">
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img
-                src="./img/class-room.jpg"
-                class="d-block w-100"
-                alt="..." />
+      <div id="carouselExample" class="carousel slide">
+        <div class="carousel-inner">
+          <?php
+          $sql = "SELECT * FROM gallery ORDER BY tanggal DESC";
+          $hasil = $conn->query($sql);
+          $active = true; // Flag untuk item pertama
+
+          while ($row = $hasil->fetch_assoc()) {
+          ?>
+            <div class="carousel-item <?php echo ($active) ? 'active' : ''; ?>">
+              <img src="img/<?= $row["gambar"] ?>" class="d-block w-100" alt="Gallery Image" />
             </div>
-            <div class="carousel-item">
-              <img src="./img/dosen.jpg" class="d-block w-100" />
-            </div>
-            <div class="carousel-item">
-              <img
-                src="./img/class-room.jpg"
-                class="d-block w-100"
-                alt="..." />
-            </div>
-            <div class="carousel-item active">
-              <img src="./img/lib.jpg" class="d-block w-100" />
-            </div>
-            <div class="carousel-item active">
-              <img
-                src="./img/study-club.jpg"
-                class="d-block w-100"
-                alt="..." />
-            </div>
-          </div>
-          <button
-            class="carousel-control-prev"
-            type="button"
-            data-bs-target="#carouselExample"
-            data-bs-slide="prev">
-            <span
-              class="carousel-control-prev-icon"
-              aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-          </button>
-          <button
-            class="carousel-control-next"
-            type="button"
-            data-bs-target="#carouselExample"
-            data-bs-slide="next">
-            <span
-              class="carousel-control-next-icon"
-              aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-          </button>
+          <?php
+            $active = false; // Set false setelah item pertama
+          }
+          ?>
         </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
       </div>
     </div>
   </section>
